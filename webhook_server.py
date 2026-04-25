@@ -4,11 +4,8 @@ import os
 
 app = Flask(__name__)
 
-# ============================================================
-# 설정값 (Railway 환경변수로 관리)
-# ============================================================
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "여기에_봇토큰_입력")
-CHAT_ID        = os.environ.get("CHAT_ID", "7334046099")
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+CHAT_ID = os.environ.get("CHAT_ID", "7334046099")
 
 # ============================================================
 # 텔레그램 메시지 전송 함수
@@ -58,9 +55,3 @@ def health_check():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
-
-web: gunicorn webhook_server:app
-
-flask==3.0.3
-requests==2.31.0
-gunicorn==21.2.0
